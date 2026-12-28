@@ -28,3 +28,10 @@ jobs:
       - run: ruff check .
       - run: python -m pytest -q
       - run: python -m app verifier
+      - name: Lanceur Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: .\lancer.bat verifier
+      - name: Lanceur Linux
+        if: runner.os != 'Windows'
+        run: sh lancer.sh verifier
