@@ -1,0 +1,107 @@
+# ════════════════════════════════════════════════════════════════════════
+#  LE SEUL FICHIER À MODIFIER pour adapter le scraper à vos métiers.
+#
+#  - Les lignes qui commencent par # sont des explications.
+#  - Chaque texte s'écrit entre guillemets : "comme ceci".
+#  - Une liste s'écrit entre crochets, séparée par des virgules : ["a", "b"].
+#  - Après une modification, relancez l'application : le tri des offres déjà
+#    récoltées est refait tout seul.
+#  - Pour vérifier le fichier sans rien lancer :  python -m app verifier
+# ════════════════════════════════════════════════════════════════════════
+
+
+# ─── 1. LES MÉTIERS ─────────────────────────────────────────────────────
+[metiers]
+
+# Une offre est gardée si son titre contient TOUS les mots importants d'un
+# de ces intitulés. Majuscules, accents, féminin/masculin, pluriel et petits
+# mots (de, du, et…) ne comptent pas : "assistante de gestion" trouve aussi
+# « Assistant(e) de gestion locative H/F ».
+#   Trop d'offres hors sujet ?  Ajoutez un mot à l'intitulé.
+#   Pas assez d'offres ?        Retirez un mot, ou ajoutez des synonymes.
+intitules = [            # ← EXEMPLE À REMPLACER
+    "assistante administrative",
+    "assistante de gestion",
+    "secrétaire administrative",
+]
+
+# Facultatif. Une offre est écartée si son titre contient un de ces mots.
+exclure_du_titre = []    # ex. ["médicale", "bilingue allemand"]
+
+# Facultatif. Utile quand un intitulé existe dans tous les secteurs : si la
+# liste n'est pas vide, l'offre doit contenir au moins un de ces mots dans son
+# titre, sa description ou le nom de l'entreprise.
+secteur = []             # ex. ["bâtiment", "travaux publics", "chantier"]
+
+
+# ─── 2. LA ZONE ─────────────────────────────────────────────────────────
+[zone]
+
+# Ville de départ et rayon à vol d'oiseau, en kilomètres.
+ville = "Lyon"           # ← EXEMPLE À REMPLACER
+rayon_km = 30
+
+# Facultatif. Numéro de département, si plusieurs communes portent ce nom.
+departement_de_la_ville = ""
+
+# Facultatif. Liste de départements : l'offre doit alors s'y trouver ET être
+# dans le rayon. Pour chercher dans des départements entiers, sans rayon,
+# mettez rayon_km = 0. Tout vide (ville = "", rayon_km = 0) = France entière.
+departements = []        # ex. ["69", "01", "38"]
+
+# Que faire d'une offre située au-delà du rayon : "ecarter" ou "signaler"
+# (gardée, avec sa distance affichée en orange).
+au_dela_du_rayon = "ecarter"
+
+
+# ─── 3. LES CONTRATS ────────────────────────────────────────────────────
+[contrats]
+
+# Liste vide = tous les contrats. Valeurs possibles :
+# "CDI", "CDD", "Intérim", "Saisonnier", "Alternance", "Stage", "Indépendant"
+# Une offre dont le contrat n'est pas précisé est toujours gardée.
+acceptes = ["CDI", "CDD", "Intérim", "Saisonnier"]
+
+
+# ─── 4. LES SOURCES ─────────────────────────────────────────────────────
+[sources]
+
+# EURES, portail emploi européen : contient les offres de France Travail et
+# de ses partenaires. Sans compte ni clé. C'est la source principale.
+eures = true
+
+# Welcome to the Jungle : surtout utile près des grandes villes.
+wttj = true
+
+# API officielle de France Travail, réservée aux organismes autorisés : laissez
+# false, sauf si vous avez des identifiants (voir le fichier .env.exemple).
+francetravail_api = false
+
+
+# ─── 5. LES ENTREPRISES À SUIVRE (facultatif) ───────────────────────────
+# Pour interroger directement le site de recrutement d'une entreprise. Il faut
+# que ce site utilise une des plateformes ci-dessous. L'identifiant se lit
+# dans l'adresse de la page des offres :
+#   smartrecruiters   https://jobs.smartrecruiters.com/IDENTIFIANT/…
+#   lever             https://jobs.lever.co/IDENTIFIANT/…
+#   greenhouse        https://job-boards.greenhouse.io/IDENTIFIANT/…
+#   workable          https://apply.workable.com/IDENTIFIANT/…
+#
+# Enlevez les # pour activer, et copiez le bloc pour chaque entreprise :
+#
+# [[entreprises]]
+# nom = "Veolia"
+# plateforme = "smartrecruiters"
+# identifiant = "Veolia"
+
+
+# ─── 6. L'APPLICATION ───────────────────────────────────────────────────
+[application]
+
+titre = "Mes offres d'emploi"
+
+# À l'ouverture, une collecte se lance toute seule si la dernière date de plus
+# de ce nombre d'heures. 0 = jamais, il faut cliquer sur « Actualiser ».
+actualiser_apres_heures = 12
+
+port = 8000

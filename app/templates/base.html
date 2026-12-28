@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titre %}{{ config.titre }}{% endblock %}</title>
+    <script src="/static/tailwind-3.4.17.min.js"></script>
+    <script src="/static/htmx-2.0.4.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-stone-50 text-stone-900 min-h-screen">
+    <header class="bg-white border-b border-stone-200">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+            <a href="/" class="text-xl font-semibold">{{ config.titre }}</a>
+            {% block entete %}{% endblock %}
+        </div>
+    </header>
+    <main class="max-w-5xl mx-auto px-4 py-6">{% block contenu %}{% endblock %}</main>
+    <footer class="max-w-5xl mx-auto px-4 pb-8 text-xs text-stone-500">
+        Offres issues de France Travail et de ses partenaires via EURES (© Autorité européenne du travail), et des
+        sites indiqués sur chaque annonce. Vos données restent sur cet ordinateur.
+    </footer>
+</body>
+</html>

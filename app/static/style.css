@@ -1,0 +1,8 @@
+/* Le reste du style vient de Tailwind (fichier local, aucun appel à internet). */
+body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

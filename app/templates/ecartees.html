@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lieu with context %}
+{% block titre %}Offres écartées · {{ config.titre }}{% endblock %}
+{% block contenu %}
+<a href="/" class="text-sm underline text-stone-600">Retour aux offres</a>
+<h1 class="text-2xl font-semibold mt-4">Offres écartées par le tri</h1>
+<p class="mt-2 mb-4 text-stone-700 max-w-prose">
+    Les offres de votre zone qui ne correspondent pas aux réglages, et pourquoi. Si une bonne offre
+    s'y trouve, ajoutez son intitulé dans <code>config.toml</code> puis relancez l'application.
+</p>
+<nav class="flex flex-wrap gap-2 mb-4" aria-label="Raisons">
+    {% set actif = "bg-stone-900 border-stone-900 text-white" %}{% set inactif = "bg-white border-stone-300 text-stone-700 hover:bg-stone-100" %}
+    <a href="/ecartees" class="px-3 py-1.5 rounded-full text-sm border {{ actif if not raison else inactif }}">Toutes</a>
+    {% for r in raisons %}
+    <a href="/ecartees?{{ {'raison': r.raison} | urlencode }}" class="px-3 py-1.5 rounded-full text-sm border {{ actif if raison == r.raison else inactif }}">{{ r.raison }} <span class="opacity-70">{{ r.nombre }}</span></a>
+    {% endfor %}
+</nav>
+<ul class="bg-white border border-stone-200 rounded-lg divide-y divide-stone-200">
+    {% for o in offres %}
+    <li class="px-4 py-3 flex flex-wrap justify-between gap-x-4">
+        <span class="min-w-0"><a href="/offre/{{ o.id }}" class="hover:underline">{{ o.titre | titre_propre }}</a>
+            <span class="text-sm text-stone-500 block">{{ o.entreprise or "Entreprise non précisée" }} · {{ lieu(o) }}</span></span>
+        <span class="text-sm text-stone-600">{{ o.raison }}</span>
+    </li>
+    {% else %}<li class="p-8 text-center text-stone-600">Aucune offre écartée.</li>{% endfor %}
+</ul>
+{% endblock %}

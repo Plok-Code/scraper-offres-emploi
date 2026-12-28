@@ -1,0 +1,18 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = [
+    "S608",  # les morceaux de SQL assemblés viennent du code, jamais d'une saisie
+    "E741",
+    "SIM905",  # une phrase découpée se lit mieux qu'une longue liste de mots
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "S101", "S105", "S106"]

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block entete %}{% include "_collecte.html" %}{% endblock %}
+{% block contenu %}
+
+{% for ligne in bilan if ligne.erreur %}
+<p class="mb-4 p-3 rounded-md bg-orange-50 border border-orange-200 text-sm text-orange-900">
+    {{ ligne.erreur }} Les autres sources ont été lues normalement ; réessayez plus tard.
+</p>
+{% endfor %}
+
+<nav class="flex flex-wrap gap-2 mb-4" aria-label="Suivi">
+    {% set nombres = {"a_traiter": compteurs.a_traiter, "nouvelles": compteurs.nouvelles,
+                      "Intéressante": compteurs.interessantes, "candidatures": compteurs.candidatures} %}
+    {% for code, libelle in suivis.items() %}
+    <a href="{{ lien(suivi=code) }}" {% if filtres.suivi == code %}aria-current="page"{% endif %}
+       class="px-3 py-1.5 rounded-full text-sm border
+              {% if filtres.suivi == code %}bg-stone-900 border-stone-900 text-white{% else %}bg-white border-stone-300 text-stone-700 hover:bg-stone-100{% endif %}">
+        {{ libelle }}{% if code in nombres %} <span class="opacity-70">{{ nombres[code] }}</span>{% endif %}</a>
+    {% endfor %}
+</nav>
+
+{% set champ = "px-3 py-2 border border-stone-300 rounded-md text-sm bg-white" %}
+<form method="get" action="/" class="flex flex-wrap gap-3 items-end mb-4">
+    <input type="hidden" name="suivi" value="{{ filtres.suivi }}">
+    <label class="flex-1 min-w-52 text-xs text-stone-600">Mot, entreprise ou ville
+        <input type="search" name="texte" value="{{ filtres.texte }}" class="mt-1 block w-full {{ champ }}">
+    </label>
+    <label class="text-xs text-stone-600">Contrat
+        <select name="contrat" class="mt-1 block {{ champ }}">
+            <option value="">Tous</option>
+            {% for c in contrats %}<option {% if filtres.contrat == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+    </label>
+    <label class="text-xs text-stone-600">Département
+        <select name="departement" class="mt-1 block {{ champ }}">
+            <option value="">Tous</option>
+            {% for d in departements %}<option value="{{ d }}" {% if filtres.departement == d %}selected{% endif %}>{{ d }} {{ noms_departements[d] }}</option>{% endfor %}
+        </select>
+    </label>
+    {% if config.zone.centre %}
+    <label class="text-xs text-stone-600">Distance de {{ config.zone.centre.nom }}
+        <select name="distance" class="mt-1 block {{ champ }}">
+            <option value="">Toutes</option>
+            {% for d in (10, 20, 30, 50, 80, 100, 130) %}<option value="{{ d }}" {% if distance == d | string %}selected{% endif %}>moins de {{ d }} km</option>{% endfor %}
+        </select>
+    </label>
+    {% endif %}
+    <label class="text-xs text-stone-600">Classer par
+        <select name="tri" class="mt-1 block {{ champ }}">
+            {% for code, (libelle, _) in tris.items() if code != "proches" or config.zone.centre %}<option value="{{ code }}" {% if filtres.tri == code %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+        </select>
+    </label>
+    <button class="px-4 py-2 rounded-md bg-stone-900 hover:bg-stone-700 text-white text-sm font-medium">Filtrer</button>
+</form>
+
+<div class="flex flex-wrap justify-between gap-2 text-sm text-stone-600 mb-2">
+    <span>{{ total }} offre{{ "s" if total > 1 }}</span>
+    <span class="flex gap-4">
+        <a href="/ecartees" class="underline hover:text-stone-900">Offres écartées par le tri</a>
+        {% if total %}<a href="{{ export }}" class="underline hover:text-stone-900">Exporter pour Excel</a>{% endif %}
+    </span>
+</div>
+
+{% if offres %}
+<ul class="bg-white border border-stone-200 rounded-lg divide-y divide-stone-200">
+    {% for o in offres %}{% include "_offre.html" %}{% endfor %}
+</ul>
+{% else %}
+<div class="bg-white border border-stone-200 rounded-lg p-10 text-center text-stone-600">
+    {% if etat.en_cours and not derniere %}
+        Première recherche en cours : elle prend quelques minutes, la page se mettra à jour toute seule.
+    {% elif not derniere %}
+        Aucune offre pour l'instant. Cliquez sur « Actualiser » pour lancer la première recherche.
+    {% elif filtres.texte or filtres.contrat or filtres.departement or distance %}
+        Aucune offre avec ces filtres. <a href="{{ '/?suivi=' + filtres.suivi }}" class="underline">Retirer les filtres</a>
+    {% else %}
+        Rien à afficher ici pour le moment.
+    {% endif %}
+</div>
+{% endif %}
+
+{% if pages > 1 %}
+<nav class="flex justify-between items-center mt-4 text-sm" aria-label="Pages">
+    {% if page > 1 %}<a href="{{ lien(page=page - 1) }}" class="underline">Page précédente</a>{% else %}<span></span>{% endif %}
+    <span class="text-stone-600">Page {{ page }} sur {{ pages }}</span>
+    {% if page < pages %}<a href="{{ lien(page=page + 1) }}" class="underline">Page suivante</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

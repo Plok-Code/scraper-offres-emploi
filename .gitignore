@@ -1,0 +1,30 @@
+# Données personnelles : vos offres, statuts et notes
+data/
+*.xlsx
+*.csv
+!app/donnees/*.csv
+
+# Identifiants
+.env
+.env.*
+!.env.exemple
+
+# CV et lettres déposés par erreur dans le dossier
+*.pdf
+*.doc
+*.docx
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Système et éditeurs
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

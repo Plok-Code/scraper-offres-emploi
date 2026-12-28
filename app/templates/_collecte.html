@@ -1,0 +1,12 @@
+<div id="collecte" class="flex items-center gap-3 text-sm" role="status" aria-live="polite"
+     {% if etat.en_cours %}hx-get="/collecte" hx-trigger="load delay:2s" hx-swap="outerHTML"{% endif %}>
+    {% if etat.en_cours %}
+        <span class="inline-block w-4 h-4 border-2 border-teal-700 border-t-transparent rounded-full animate-spin"
+              aria-hidden="true"></span>
+        <span class="text-stone-600">Recherche en cours… <span class="text-stone-500">{{ etat.etape }}</span></span>
+    {% else %}
+        <span class="text-stone-500">Dernière recherche : {{ derniere | heure }}</span>
+        <button hx-post="/collecte" hx-target="#collecte" hx-swap="outerHTML"
+                class="px-4 py-2 rounded-md bg-teal-700 hover:bg-teal-800 text-white font-medium">Actualiser</button>
+    {% endif %}
+</div>
